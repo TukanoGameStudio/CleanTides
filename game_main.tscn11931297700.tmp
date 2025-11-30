@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://2rbjy8g1ah1k"]
+
+[ext_resource type="Script" uid="uid://ch7iqdwlu5p0u" path="res://00_scripts/00_gameGlobals.gd" id="1_r2uep"]
+[ext_resource type="PackedScene" uid="uid://dkbte1ym0e27c" path="res://stage_test.tscn" id="2_tjf8n"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_r2uep")
+
+[node name="Node2D" parent="." instance=ExtResource("2_tjf8n")]
+
+[editable path="Node2D"]

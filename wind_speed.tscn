@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyo0arm6nqjui"]
+
+[ext_resource type="Script" uid="uid://bulo0rosihh0t" path="res://00_scripts/07_wind_speed.gd" id="1_rx86j"]
+[ext_resource type="Texture2D" uid="uid://cec0wonwud3t3" path="res://06_sprites/Sprite-0001.png" id="2_rx86j"]
+
+[node name="wind_speed" type="Node2D"]
+script = ExtResource("1_rx86j")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 928.0
+offset_top = 72.0
+offset_right = 968.0
+offset_bottom = 112.0
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_right = 99.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 16
+text = "Wind speed: "
+
+[node name="Wind_speed_value" type="Label" parent="Control" groups=["wind_speed_value_score"]]
+layout_mode = 0
+offset_right = 184.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 16
+text = "000 m/s"
+horizontal_alignment = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+texture_filter = 1
+position = Vector2(-24, 8)
+texture = ExtResource("2_rx86j")

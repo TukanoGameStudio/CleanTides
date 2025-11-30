@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://j3x1kvgwuj08"]
+
+[node name="Score" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 960.0
+offset_top = 40.0
+offset_right = 1019.0
+offset_bottom = 68.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "Score:"
+
+[node name="Value" type="Label" parent="." groups=["time_value_score"]]
+offset_left = 1032.0
+offset_top = 40.0
+offset_right = 1116.0
+offset_bottom = 68.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "000000 s"
+horizontal_alignment = 2

@@ -1,0 +1,472 @@
+[gd_scene load_steps=23 format=3 uid="uid://cxqvjk0wvc23o"]
+
+[ext_resource type="Script" uid="uid://ml6cblgmojn" path="res://00_scripts/00_pause_menu.gd" id="1_05uyy"]
+[ext_resource type="Script" uid="uid://b8brejx2w7psk" path="res://00_scripts/00_select_menu.gd" id="1_nwcfo"]
+[ext_resource type="Texture2D" uid="uid://tcvae5ilx4i8" path="res://06_sprites/icons.png" id="2_05uyy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwcfo"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05uyy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwcfo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p81d2"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mxa3g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p81d2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqemp"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_013yr"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p81d2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqemp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_013yr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vmu4"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfn3p"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2nc7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vmu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfn3p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skmiq"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf08s"]
+atlas = ExtResource("2_05uyy")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d3xb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skmiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf08s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_05uyy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("right_side:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("left_side:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Volume_botoes:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2nc7s"]
+resource_name = "home"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("right_side:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 160)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("left_side:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 160)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Volume_botoes:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_d3xb4"]
+resource_name = "mute"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("right_side:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(61, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("left_side:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(141, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Volume_botoes:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_p81d2"]
+resource_name = "new_game"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("right_side:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 80)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("left_side:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 80)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Volume_botoes:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_nwcfo"]
+resource_name = "resume"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("right_side:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("left_side:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-90, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Volume_botoes:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_05uyy"]
+_data = {
+&"RESET": SubResource("Animation_05uyy"),
+&"home": SubResource("Animation_2nc7s"),
+&"mute": SubResource("Animation_d3xb4"),
+&"new_game": SubResource("Animation_p81d2"),
+&"resume": SubResource("Animation_nwcfo")
+}
+
+[node name="PauseMenu" type="Node2D"]
+process_mode = 2
+top_level = true
+z_index = 2000
+script = ExtResource("1_05uyy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1159.0
+offset_bottom = 655.0
+color = Color(0.196078, 0.196078, 0.196078, 0.729412)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -259.0
+offset_top = -208.0
+offset_right = 253.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.235294, 0.235294, 0.235294, 1)
+
+[node name="Label" type="Label" parent="ColorRect/ColorRect"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 33.0
+offset_right = 512.0
+offset_bottom = 154.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="Retornar" type="Button" parent="ColorRect/ColorRect" groups=["btn_2_resume"]]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 121.0
+offset_right = 167.0
+offset_bottom = 169.0
+text = "Resume
+"
+
+[node name="NovoJogo" type="Button" parent="ColorRect/ColorRect" groups=["btn_2_new_game"]]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 201.0
+offset_right = 167.0
+offset_bottom = 249.0
+text = "New game
+"
+
+[node name="Inicio" type="Button" parent="ColorRect/ColorRect" groups=["btn_2_home"]]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 281.0
+offset_right = 167.0
+offset_bottom = 329.0
+text = "Title Screen"
+
+[node name="Mudo" type="Button" parent="ColorRect/ColorRect" groups=["btn_2_mute"]]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 121.0
+offset_right = 318.0
+offset_bottom = 169.0
+text = "     "
+
+[node name="HSlider" type="HSlider" parent="ColorRect/ColorRect/Mudo"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 16.0
+offset_right = 182.0
+offset_bottom = 32.0
+
+[node name="icon" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Mudo"]
+texture_filter = 1
+position = Vector2(28, 23)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_05uyy")
+
+[node name="mute" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Mudo"]
+texture_filter = 1
+position = Vector2(25, 23)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_mxa3g")
+
+[node name="Seletor" type="Node2D" parent="ColorRect/ColorRect" node_paths=PackedStringArray("audioSlide")]
+position = Vector2(-136, -7)
+script = ExtResource("1_nwcfo")
+menu = 2
+audioSlide = NodePath("../Mudo/HSlider")
+
+[node name="right_side" type="Node2D" parent="ColorRect/ColorRect/Seletor"]
+position = Vector2(-1, 0)
+
+[node name="2" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/right_side"]
+texture_filter = 1
+position = Vector2(377, 145)
+rotation = 1.5708
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_p81d2")
+autoplay = "default"
+
+[node name="3" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/right_side"]
+texture_filter = 1
+position = Vector2(377, 159)
+rotation = -3.14159
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_p81d2")
+autoplay = "default"
+
+[node name="left_side" type="Node2D" parent="ColorRect/ColorRect/Seletor"]
+position = Vector2(-1, 0)
+
+[node name="1" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/left_side"]
+texture_filter = 1
+position = Vector2(281, 145)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_p81d2")
+autoplay = "default"
+
+[node name="4" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/left_side"]
+texture_filter = 1
+position = Vector2(281, 159)
+rotation = -1.5708
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_p81d2")
+autoplay = "default"
+
+[node name="Volume_botoes" type="Node2D" parent="ColorRect/ColorRect/Seletor"]
+visible = false
+position = Vector2(152, -248)
+
+[node name="vol_up" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/Volume_botoes"]
+texture_filter = 1
+position = Vector2(391, 376)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_2nc7s")
+autoplay = "default"
+
+[node name="vol_dw" type="AnimatedSprite2D" parent="ColorRect/ColorRect/Seletor/Volume_botoes"]
+texture_filter = 1
+position = Vector2(395, 424)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_d3xb4")
+autoplay = "default"
+
+[node name="Animacao" type="AnimationPlayer" parent="ColorRect/ColorRect/Seletor"]
+libraries = {
+&"": SubResource("AnimationLibrary_05uyy")
+}
+
+[connection signal="button_up" from="ColorRect/ColorRect/Retornar" to="." method="resume"]
+[connection signal="button_up" from="ColorRect/ColorRect/NovoJogo" to="." method="new_game"]
+[connection signal="button_up" from="ColorRect/ColorRect/Inicio" to="." method="home"]
+[connection signal="button_up" from="ColorRect/ColorRect/Mudo" to="." method="_on_botao_audio_button_up"]
+[connection signal="value_changed" from="ColorRect/ColorRect/Mudo/HSlider" to="." method="_on_h_slider_value_changed"]

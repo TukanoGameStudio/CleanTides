@@ -1,0 +1,249 @@
+[gd_scene load_steps=19 format=3 uid="uid://dkbte1ym0e27c"]
+
+[ext_resource type="PackedScene" uid="uid://cyo0arm6nqjui" path="res://wind_speed.tscn" id="1_1r7fy"]
+[ext_resource type="Texture2D" uid="uid://bsgw08n64xdue" path="res://06_sprites/ondas2.png" id="1_sqgv7"]
+[ext_resource type="Texture2D" uid="uid://dkmk6850t0t5" path="res://06_sprites/wave_oscilation.png" id="2_sqgv7"]
+[ext_resource type="PackedScene" uid="uid://j3x1kvgwuj08" path="res://score.tscn" id="2_u8h50"]
+[ext_resource type="PackedScene" uid="uid://c7getaop4gv8j" path="res://01_player/player.tscn" id="3_u8h50"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8h50"]
+size = Vector2(1162, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh5qd"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(0, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dggvd"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(640, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66544"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(1280, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5m2k"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(1920, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cvkx"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(2560, 0, 640, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffljv"]
+atlas = ExtResource("1_sqgv7")
+region = Rect2(3200, 0, 640, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jtb3t"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh5qd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dggvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66544")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5m2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cvkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffljv")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke25t"]
+atlas = ExtResource("2_sqgv7")
+region = Rect2(0, 0, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtb3t"]
+atlas = ExtResource("2_sqgv7")
+region = Rect2(320, 0, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gow0t"]
+atlas = ExtResource("2_sqgv7")
+region = Rect2(640, 0, 320, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7cvkx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke25t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtb3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gow0t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7wvc7"]
+size = Vector2(1170, 20)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Ceu" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_right = 1160.0
+offset_bottom = 512.0
+color = Color(0.898039, 0.623529, 0.533333, 1)
+
+[node name="Onda" type="Node2D" parent="."]
+
+[node name="Onda_fundo_topo" type="ColorRect" parent="Onda"]
+offset_left = -8.0
+offset_top = 293.0
+offset_right = 1160.0
+offset_bottom = 726.0
+color = Color(0.352941, 0.772549, 0.8, 1)
+
+[node name="Marcador_fundo_topo" type="Marker2D" parent="Onda/Onda_fundo_topo"]
+
+[node name="Obstacles" type="Node2D" parent="Onda/Onda_fundo_topo"]
+position = Vector2(0, -294)
+
+[node name="EstrelaLimites_sup" type="Area2D" parent="Onda/Onda_fundo_topo" groups=["squid_limits", "star_limits"]]
+position = Vector2(0, -294)
+collision_layer = 8
+
+[node name="superior" type="CollisionShape2D" parent="Onda/Onda_fundo_topo/EstrelaLimites_sup"]
+position = Vector2(568, 256)
+shape = SubResource("RectangleShape2D_u8h50")
+
+[node name="Onda_fundo_base" type="ColorRect" parent="Onda"]
+offset_left = -8.0
+offset_top = 520.0
+offset_right = 1160.0
+offset_bottom = 960.0
+color = Color(0.293906, 0.657222, 0.682616, 1)
+
+[node name="PontoNascimento" type="Node2D" parent="Onda"]
+
+[node name="R0" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 352)
+
+[node name="R1" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 416)
+
+[node name="R2" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 480)
+
+[node name="R3" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 544)
+
+[node name="R4" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 608)
+
+[node name="R5" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 672)
+
+[node name="R6" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 736)
+
+[node name="R7" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 800)
+
+[node name="R8" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 864)
+
+[node name="L0" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 352)
+
+[node name="L1" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 416)
+
+[node name="L2" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 480)
+
+[node name="L3" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 544)
+
+[node name="L4" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 608)
+
+[node name="L5" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 672)
+
+[node name="L6" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 736)
+
+[node name="L7" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 800)
+
+[node name="L8" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 864)
+
+[node name="C0" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1216, 672)
+
+[node name="C1" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(1088, 672)
+
+[node name="C2" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(960, 672)
+
+[node name="C3" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(832, 672)
+
+[node name="C4" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(704, 672)
+
+[node name="C5" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(576, 672)
+
+[node name="C6" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(448, 672)
+
+[node name="C7" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(320, 672)
+
+[node name="C8" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(192, 680)
+
+[node name="C9" type="Marker2D" parent="Onda/PontoNascimento"]
+position = Vector2(-64, 672)
+
+[node name="Onda_frente" type="AnimatedSprite2D" parent="."]
+position = Vector2(-8, 152)
+sprite_frames = SubResource("SpriteFrames_jtb3t")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.90975
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Onda_oscilacao" type="AnimatedSprite2D" parent="Onda_frente"]
+position = Vector2(900, 128)
+scale = Vector2(1.625, 1)
+sprite_frames = SubResource("SpriteFrames_7cvkx")
+autoplay = "default"
+
+[node name="wind_speed" parent="." instance=ExtResource("1_1r7fy")]
+
+[node name="Score" parent="." instance=ExtResource("2_u8h50")]
+
+[node name="Player" parent="." instance=ExtResource("3_u8h50")]
+position = Vector2(320, 512)
+
+[node name="EstrelaLimites_inf" type="Area2D" parent="." groups=["star_limits"]]
+collision_layer = 8
+
+[node name="inferior" type="CollisionShape2D" parent="EstrelaLimites_inf"]
+position = Vector2(576, 664)
+shape = SubResource("RectangleShape2D_7wvc7")

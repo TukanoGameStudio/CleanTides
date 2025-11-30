@@ -1,0 +1,352 @@
+[gd_scene load_steps=24 format=3 uid="uid://2rbjy8g1ah1k"]
+
+[ext_resource type="Script" uid="uid://ch7iqdwlu5p0u" path="res://00_scripts/00_gameGlobals.gd" id="1_r2uep"]
+[ext_resource type="PackedScene" uid="uid://dkbte1ym0e27c" path="res://stage_test.tscn" id="2_tjf8n"]
+[ext_resource type="PackedScene" uid="uid://b1uak06lk52ku" path="res://04_GameOver/04_game_over_menu.tscn" id="3_3ticj"]
+[ext_resource type="PackedScene" uid="uid://cxqvjk0wvc23o" path="res://pause_menu.tscn" id="4_qim32"]
+[ext_resource type="Script" uid="uid://bp8ic0is5sbxh" path="res://00_scripts/00_Instrunctions.gd" id="5_33xix"]
+[ext_resource type="Texture2D" uid="uid://dalot8gmwmg0q" path="res://06_sprites/controls.png" id="5_hyuye"]
+[ext_resource type="AudioStream" uid="uid://irrlddyahj8e" path="res://05_audios/2020-03-22_-_8_Bit_Surf_-_FesliyanStudios.com_-_David_Renda.mp3" id="5_qim32"]
+[ext_resource type="Script" uid="uid://b8brejx2w7psk" path="res://00_scripts/00_select_menu.gd" id="7_1gux0"]
+[ext_resource type="Texture2D" uid="uid://tcvae5ilx4i8" path="res://06_sprites/icons.png" id="8_qim32"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ticj"]
+size = Vector2(1141, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbacn"]
+size = Vector2(74, 937)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hyuye"]
+size = Vector2(1162, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33xix"]
+size = Vector2(82, 706)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33xix"]
+atlas = ExtResource("5_hyuye")
+region = Rect2(0, 0, 64, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8tpvh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33xix")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gux0"]
+atlas = ExtResource("5_hyuye")
+region = Rect2(0, 16, 64, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qim32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gux0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqemp"]
+atlas = ExtResource("8_qim32")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_013yr"]
+atlas = ExtResource("8_qim32")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xlhmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqemp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_013yr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_tpml5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(376, 320)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(352, 48)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(352, 64.0001)]
+}
+
+[sub_resource type="Animation" id="Animation_hafda"]
+resource_name = "ok"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(352, 520)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(392, 48)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(392, 64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jqemp"]
+_data = {
+&"RESET": SubResource("Animation_tpml5"),
+&"ok": SubResource("Animation_hafda")
+}
+
+[node name="Node" type="Node" groups=["global"]]
+script = ExtResource("1_r2uep")
+
+[node name="Node2D" parent="." instance=ExtResource("2_tjf8n")]
+
+[node name="Onda_fundo_topo" parent="Node2D/Onda" index="0"]
+offset_bottom = 1192.0
+
+[node name="Area_tombo" type="Area2D" parent="Node2D/Onda/Onda_fundo_topo" index="1"]
+position = Vector2(0, -384)
+
+[node name="Colisao" type="CollisionShape2D" parent="Node2D/Onda/Onda_fundo_topo/Area_tombo"]
+position = Vector2(573.5, 302)
+shape = SubResource("RectangleShape2D_3ticj")
+debug_color = Color(0.933333, 0.12549, 0.211765, 0.419608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Onda/Onda_fundo_topo/Area_tombo"]
+position = Vector2(-25, 728)
+shape = SubResource("RectangleShape2D_lbacn")
+debug_color = Color(0.978738, 0.111678, 0.238142, 0.42)
+
+[node name="Onda_fundo_base" parent="Node2D/Onda" index="1"]
+color = Color(0.294118, 0.658824, 0.682353, 0.529412)
+
+[node name="Onda_oscilacao" parent="Node2D/Onda_frente" index="0"]
+z_index = -1
+y_sort_enabled = true
+
+[node name="Player" parent="Node2D" index="5"]
+position = Vector2(200, 448)
+
+[node name="GameOverMenu" parent="." node_paths=PackedStringArray("globals") instance=ExtResource("3_3ticj")]
+visible = false
+position = Vector2(376, 200)
+globals = NodePath("..")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("globals", "audioPlayer") instance=ExtResource("4_qim32")]
+visible = false
+globals = NodePath("..")
+audioPlayer = NodePath("../AudioStreamPlayer")
+
+[node name="Barreiras" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barreiras"]
+position = Vector2(576, 686)
+shape = SubResource("RectangleShape2D_hyuye")
+debug_color = Color(0.665302, 0.51075, 0.0819931, 0.42)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Barreiras"]
+position = Vector2(1168, 408)
+shape = SubResource("RectangleShape2D_33xix")
+debug_color = Color(0.631387, 0.528105, 0.0780706, 0.42)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_qim32")
+autoplay = true
+parameters/looping = false
+
+[node name="LevelSign" type="Node2D" parent="."]
+visible = false
+position = Vector2(172, -176)
+scale = Vector2(0.7, 0.7)
+
+[node name="Panel" type="Panel" parent="LevelSign"]
+modulate = Color(1, 1, 1, 0.537255)
+offset_left = 128.0
+offset_top = 248.0
+offset_right = 1024.0
+offset_bottom = 456.0
+
+[node name="Label" type="Label" parent="LevelSign/Panel"]
+layout_mode = 0
+offset_right = 896.0
+offset_bottom = 208.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 128
+text = "Level 00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instrucoes" type="Node2D" parent="." node_paths=PackedStringArray("global")]
+process_mode = 2
+visible = false
+script = ExtResource("5_33xix")
+global = NodePath("..")
+
+[node name="Panel" type="Panel" parent="Instrucoes"]
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 1088.0
+offset_bottom = 624.0
+
+[node name="Instrucoes" type="Label" parent="Instrucoes/Panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 992.0
+offset_bottom = 416.0
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 48
+text = "Instructions:
+1. Get the trash;
+2. Avoid the animals.
+
+Good luck!"
+
+[node name="Legend" type="Label" parent="Instrucoes/Panel/Instrucoes"]
+layout_mode = 0
+offset_left = 512.0
+offset_right = 992.0
+offset_bottom = 376.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 48
+text = "Move
+
+
+Stabilize"
+horizontal_alignment = 1
+
+[node name="Move" type="AnimatedSprite2D" parent="Instrucoes/Panel/Instrucoes"]
+texture_filter = 1
+position = Vector2(904, 144)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_8tpvh")
+
+[node name="Stabilize" type="AnimatedSprite2D" parent="Instrucoes/Panel/Instrucoes"]
+texture_filter = 1
+position = Vector2(768, 320)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_qim32")
+
+[node name="Continue" type="Button" parent="Instrucoes/Panel" groups=["btn_1_ok"]]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 424.0
+offset_right = 694.0
+offset_bottom = 472.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "Aperte o botão \"Estabilizar\""
+
+[node name="Seletor" type="Node2D" parent="Instrucoes"]
+position = Vector2(376, 320)
+script = ExtResource("7_1gux0")
+menu = 1
+
+[node name="1" type="AnimatedSprite2D" parent="Instrucoes/Seletor"]
+texture_filter = 1
+position = Vector2(48, 48)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xlhmb")
+autoplay = "default"
+
+[node name="2" type="AnimatedSprite2D" parent="Instrucoes/Seletor"]
+texture_filter = 1
+position = Vector2(352, 48)
+rotation = 1.5708
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xlhmb")
+autoplay = "default"
+
+[node name="3" type="AnimatedSprite2D" parent="Instrucoes/Seletor"]
+texture_filter = 1
+position = Vector2(352, 64.0001)
+rotation = -3.14159
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xlhmb")
+autoplay = "default"
+
+[node name="4" type="AnimatedSprite2D" parent="Instrucoes/Seletor"]
+texture_filter = 1
+position = Vector2(48, 64)
+rotation = 4.71239
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xlhmb")
+autoplay = "default"
+
+[node name="Animacao" type="AnimationPlayer" parent="Instrucoes/Seletor"]
+libraries = {
+&"": SubResource("AnimationLibrary_jqemp")
+}
+
+[connection signal="body_entered" from="Node2D/Onda/Onda_fundo_topo/Area_tombo" to="." method="wave_out_limits"]
+[connection signal="button_up" from="Instrucoes/Panel/Continue" to="Instrucoes" method="_ok"]
+
+[editable path="Node2D"]
+[editable path="Node2D/Player"]
+[editable path="GameOverMenu"]
