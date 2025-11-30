@@ -1,0 +1,221 @@
+[gd_scene load_steps=12 format=3 uid="uid://b1uak06lk52ku"]
+
+[ext_resource type="Script" uid="uid://c555jchxucu4" path="res://04_GameOver/04_game_over_menu.gd" id="1_xpy1c"]
+[ext_resource type="Script" uid="uid://b8brejx2w7psk" path="res://00_scripts/00_select_menu.gd" id="2_pb2bq"]
+[ext_resource type="Texture2D" uid="uid://tcvae5ilx4i8" path="res://06_sprites/icons.png" id="3_hrtyp"]
+[ext_resource type="AudioStream" uid="uid://dhpt22ucwmj24" path="res://05_audios/2_game_over.mp3" id="4_hrtyp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqemp"]
+atlas = ExtResource("3_hrtyp")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_013yr"]
+atlas = ExtResource("3_hrtyp")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l4kv3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqemp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_013yr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_hrtyp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 205)]
+}
+
+[sub_resource type="Animation" id="Animation_l4kv3"]
+resource_name = "home"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 275)]
+}
+
+[sub_resource type="Animation" id="Animation_pb2bq"]
+resource_name = "new_game"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 205)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8buw4"]
+_data = {
+&"RESET": SubResource("Animation_hrtyp"),
+&"home": SubResource("Animation_l4kv3"),
+&"new_game": SubResource("Animation_pb2bq")
+}
+
+[node name="GameOverMenu" type="Node2D"]
+process_mode = 2
+top_level = true
+z_index = 1000
+script = ExtResource("1_xpy1c")
+
+[node name="Fundo_sobre_tela" type="ColorRect" parent="."]
+offset_left = -432.0
+offset_top = -312.0
+offset_right = 808.0
+offset_bottom = 488.0
+color = Color(0.196078, 0.196078, 0.196078, 0.729412)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 392.0
+offset_bottom = 384.0
+color = Color(0.233925, 0.233925, 0.233925, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_right = 392.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 35
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Duracao_rotulo" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 104.0
+offset_right = 200.0
+offset_bottom = 127.0
+text = "Total time: "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Duracao_valor" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 104.0
+offset_right = 368.0
+offset_bottom = 127.0
+text = "000000 s"
+
+[node name="Lixo_label" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 136.0
+offset_right = 202.0
+offset_bottom = 160.0
+text = "Collected trash: "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Lixo_valor" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 136.0
+offset_right = 368.0
+offset_bottom = 159.0
+text = "000000"
+
+[node name="Pontuacao_label" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 168.0
+offset_right = 200.0
+offset_bottom = 191.0
+text = "Total points: "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Pontuacao_valor" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 168.0
+offset_right = 368.0
+offset_bottom = 191.0
+text = "000000 "
+
+[node name="Botao_JogarNovamente" type="Button" parent="." groups=["btn_3_new_game"]]
+offset_left = 128.0
+offset_top = 240.0
+offset_right = 256.0
+offset_bottom = 280.0
+theme_override_font_sizes/font_size = 20
+text = "Play again"
+
+[node name="Botao_Principal" type="Button" parent="." groups=["btn_3_home"]]
+offset_left = 128.0
+offset_top = 311.0
+offset_right = 256.0
+offset_bottom = 351.0
+theme_override_font_sizes/font_size = 20
+text = "Home"
+
+[node name="Seletor" type="Node2D" parent="."]
+position = Vector2(96, 205)
+script = ExtResource("2_pb2bq")
+menu = 3
+
+[node name="1" type="AnimatedSprite2D" parent="Seletor"]
+texture_filter = 1
+position = Vector2(48, 48)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_l4kv3")
+autoplay = "default"
+
+[node name="2" type="AnimatedSprite2D" parent="Seletor"]
+texture_filter = 1
+position = Vector2(144, 48)
+rotation = 1.5708
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_l4kv3")
+autoplay = "default"
+
+[node name="3" type="AnimatedSprite2D" parent="Seletor"]
+texture_filter = 1
+position = Vector2(144, 64.0001)
+rotation = -3.14159
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_l4kv3")
+autoplay = "default"
+
+[node name="4" type="AnimatedSprite2D" parent="Seletor"]
+texture_filter = 1
+position = Vector2(48, 64)
+rotation = 4.71239
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_l4kv3")
+autoplay = "default"
+
+[node name="Animacao" type="AnimationPlayer" parent="Seletor"]
+libraries = {
+&"": SubResource("AnimationLibrary_8buw4")
+}
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." groups=["audioEndGame"]]
+stream = ExtResource("4_hrtyp")
+bus = &"bgm"
+
+[connection signal="button_up" from="Botao_JogarNovamente" to="." method="reset_game"]
+[connection signal="button_up" from="Botao_Principal" to="." method="title_menu"]

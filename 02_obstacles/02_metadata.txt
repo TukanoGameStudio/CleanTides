@@ -1,0 +1,52 @@
+{
+"0": {
+"movimento": "L",
+"origem": "R",
+"relogio": 0
+},
+"1": {
+"movimento": "L",
+"origem": "R",
+"relogio": 0
+},
+"2": {
+"movimento": "L",
+"origem": "R",
+"relogio": 0
+},
+"3": {
+"movimento": "Z",
+"origem": "R",
+"relogio": 0
+},
+"4": {
+"movimento": "L",
+"origem": "R",
+"relogio": 0
+},
+"5": {
+"movimento": "R",
+"origem": "L",
+"relogio": 9
+},
+"6": {
+"movimento": "D",
+"origem": "U",
+"relogio": 0
+},
+"7": {
+"movimento": "U",
+"origem": "D",
+"relogio": 0
+},
+"8": {
+"movimento": "L",
+"origem": "R",
+"relogio": 0
+},
+"9": {
+"movimento": "G",
+"origem": "G",
+"relogio": 2
+}
+}

@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://p56o3vm676om"]
+
+[ext_resource type="Script" uid="uid://c4yotkpbugm5v" path="res://02_obstacles/02_enemy_lvl_0.gd" id="1_n4hof"]
+[ext_resource type="Texture2D" uid="uid://bdpwcl10ookeb" path="res://06_sprites/fish1.png" id="2_7gpxd"]
+[ext_resource type="Animation" uid="uid://cjwkwf3qwgve" path="res://07_animations/dive.res" id="3_02fej"]
+[ext_resource type="Animation" uid="uid://cwk3f1plgdnne" path="res://07_animations/emerge.res" id="4_kcryu"]
+[ext_resource type="AudioStream" uid="uid://bjkln1x652awd" path="res://05_audios/3_Spash.mp3" id="5_kcryu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vum17"]
+atlas = ExtResource("2_7gpxd")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02fej"]
+atlas = ExtResource("2_7gpxd")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcryu"]
+atlas = ExtResource("2_7gpxd")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_up6a1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vum17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02fej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcryu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e3kl"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4hof"]
+size = Vector2(64, 64)
+
+[sub_resource type="Animation" id="Animation_vum17"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kcryu"]
+_data = {
+&"RESET": SubResource("Animation_vum17"),
+&"dive": ExtResource("3_02fej"),
+&"emerge": ExtResource("4_kcryu")
+}
+
+[node name="02_enemy_lvl0" type="CharacterBody2D" node_paths=PackedStringArray("enemy_area") groups=["enemy"]]
+y_sort_enabled = true
+collision_layer = 2
+script = ExtResource("1_n4hof")
+enemy_area = NodePath("DetectarInimigos")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_up6a1")
+autoplay = "default"
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D"]
+visible = false
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(1, 0.392157, 0.392157, 1)
+
+[node name="Label" type="Label" parent="Sprite2D/ColorRect"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "lv0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4e3kl")
+
+[node name="DetectarInimigos" type="Area2D" parent="." groups=["enemy"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectarInimigos"]
+shape = SubResource("RectangleShape2D_n4hof")
+debug_color = Color(0.671401, 0.506898, 0.10657, 0.42)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kcryu")
+}
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_kcryu")
+attenuation = 8.0
+bus = &"bgm"
+
+[connection signal="body_entered" from="DetectarInimigos" to="." method="enemy_encounter"]

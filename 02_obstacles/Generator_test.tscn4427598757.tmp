@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://hyq36ltmqwbe"]
+
+[ext_resource type="Script" uid="uid://d0j5mj3rtfys" path="res://00_scripts/00_enemyGenerator.gd" id="1_qdqsc"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_qdqsc")

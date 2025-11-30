@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://bfn8cuh1xu6se"]
+
+[ext_resource type="Script" uid="uid://d1ju8giveaqax" path="res://03_Collectable/03_trash.gd" id="1_ewbex"]
+[ext_resource type="Texture2D" uid="uid://cfx2tglfrjgjf" path="res://06_sprites/trash.png" id="2_lp4x5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34u5c"]
+size = Vector2(68.5715, 57.1429)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp4x5"]
+atlas = ExtResource("2_lp4x5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w4m8"]
+atlas = ExtResource("2_lp4x5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rnps2"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_lp4x5")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_7w4m8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewbex"]
+size = Vector2(91.4286, 80)
+
+[node name="Collectable" type="CharacterBody2D" groups=["trash"]]
+z_index = 1
+scale = Vector2(0.7, 0.7)
+collision_layer = 2
+script = ExtResource("1_ewbex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.02179e-06, 5.71428)
+shape = SubResource("RectangleShape2D_34u5c")
+
+[node name="ColorRect" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_rnps2")
+autoplay = "default"
+frame_progress = 0.431185
+offset = Vector2(0, -1)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2.04359e-06, 5.71428)
+shape = SubResource("RectangleShape2D_ewbex")
+
+[connection signal="body_entered" from="Area2D" to="." method="collect"]

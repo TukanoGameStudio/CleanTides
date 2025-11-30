@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c08jqkcc07281"]
+
+[ext_resource type="Script" uid="uid://lchv4pkvh3ck" path="res://02_obstacles/02_enemy.gd" id="1_cwxfn"]
+[ext_resource type="Texture2D" uid="uid://ctetifin5bgo8" path="res://icon.svg" id="2_weegy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwxfn"]
+size = Vector2(112, 112)
+
+[node name="Node2D" type="CharacterBody2D" groups=["enemy"]]
+y_sort_enabled = true
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_cwxfn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cwxfn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.2, 0.2, 1)
+texture = ExtResource("2_weegy")

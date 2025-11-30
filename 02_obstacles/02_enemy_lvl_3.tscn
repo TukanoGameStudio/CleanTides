@@ -1,0 +1,184 @@
+[gd_scene load_steps=14 format=3 uid="uid://c82np8gwo3q57"]
+
+[ext_resource type="Script" uid="uid://54yox1drl6gk" path="res://02_obstacles/02_enemy_lvl_3.gd" id="1_dhs32"]
+[ext_resource type="Texture2D" uid="uid://cppuchuh2oobe" path="res://06_sprites/estreladomar.png" id="2_0jnir"]
+[ext_resource type="Animation" uid="uid://cwk3f1plgdnne" path="res://07_animations/emerge.res" id="4_061ht"]
+[ext_resource type="AudioStream" uid="uid://bjkln1x652awd" path="res://05_audios/3_Spash.mp3" id="4_gp0u5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h08so"]
+atlas = ExtResource("2_0jnir")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gp0u5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h08so")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e3kl"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4hof"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhs32"]
+size = Vector2(48, 48)
+
+[sub_resource type="Animation" id="Animation_h08so"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0jnir"]
+resource_name = "default"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.26573]
+}
+
+[sub_resource type="Animation" id="Animation_gp0u5"]
+resource_name = "dive"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"default_move"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gp0u5"]
+_data = {
+&"RESET": SubResource("Animation_h08so"),
+&"default": SubResource("Animation_0jnir"),
+&"dive": SubResource("Animation_gp0u5"),
+&"emerge": ExtResource("4_061ht")
+}
+
+[node name="02_enemy_lvl3" type="CharacterBody2D" node_paths=PackedStringArray("enemy_area") groups=["enemy"]]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_dhs32")
+lvl = 3
+enemy_area = NodePath("DetectarInimigos")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_gp0u5")
+autoplay = "default"
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D"]
+visible = false
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(0.978027, 0.285378, 0.840255, 1)
+
+[node name="Label" type="Label" parent="Sprite2D/ColorRect"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "lv3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4e3kl")
+
+[node name="DetectarInimigos" type="Area2D" parent="." groups=["enemy"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectarInimigos"]
+shape = SubResource("RectangleShape2D_n4hof")
+debug_color = Color(0.671401, 0.506898, 0.10657, 0.42)
+
+[node name="AreaLimites" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLimites"]
+shape = SubResource("RectangleShape2D_dhs32")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gp0u5")
+}
+autoplay = "default"
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_gp0u5")
+attenuation = 8.0
+bus = &"bgm"
+
+[connection signal="body_entered" from="DetectarInimigos" to="." method="enemy_encounter"]
+[connection signal="area_entered" from="AreaLimites" to="." method="detect_limits"]
